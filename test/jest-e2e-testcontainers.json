@@ -1,0 +1,22 @@
+{
+  "moduleFileExtensions": [
+    "js",
+    "json",
+    "ts"
+  ],
+  "rootDir": "..",
+  "testEnvironment": "node",
+  "testRegex": "src/e2e/.*\\.e2e\\.ts$",
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "testPathIgnorePatterns": [
+    "/node_modules/"
+  ],
+  "modulePathIgnorePatterns": [],
+  "globalSetup": "<rootDir>/src/e2e/global-setup.ts",
+  "globalTeardown": "<rootDir>/src/e2e/global-teardown.ts",
+  "setupFilesAfterEnv": ["<rootDir>/src/e2e/jest.setup.ts"],
+  "testTimeout": 60000,
+  "maxWorkers": 1
+}

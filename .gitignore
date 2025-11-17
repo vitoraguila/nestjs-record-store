@@ -1,6 +1,8 @@
 # compiled output
 /dist
 /node_modules
+/build
+*.tsbuildinfo
 
 # Logs
 logs
@@ -13,6 +15,7 @@ lerna-debug.log*
 
 # OS
 .DS_Store
+Thumbs.db
 
 # Tests
 /coverage
@@ -27,6 +30,9 @@ lerna-debug.log*
 *.launch
 .settings/
 *.sublime-workspace
+*.swp
+*.swo
+*~
 
 # IDE - VSCode
 .vscode/*
@@ -34,3 +40,51 @@ lerna-debug.log*
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+
+# Environment variables
+.env
+.env.*
+.env.local
+.env.production
+.env.development
+.env.test
+.env.staging
+*.env
+!.env.example
+!.env.*.example
+
+# Frontend
+frontend/admin-panel/node_modules
+frontend/admin-panel/dist
+frontend/admin-panel/.env
+frontend/admin-panel/.env.*
+!frontend/admin-panel/.env.example
+frontend/admin-panel/.vite
+frontend/admin-panel/coverage
+
+# Database
+/data
+*.sqlite
+*.sqlite3
+*.db
+
+# Docker
+docker-compose.override.yml
+.docker
+
+# Temporary files
+*.tmp
+*.temp
+.cache
+tmp/
+temp/
+
+# Package managers
+.pnpm-debug.log*
+.yarn-integrity
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
