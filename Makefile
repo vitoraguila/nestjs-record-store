@@ -31,6 +31,4 @@ docker-down: ## Stop all Docker services
 
 # Database Seeding Command
 seed: ## Start Docker services and seed database with 100k records
-	docker-compose up -d mongodb redis backend
-	sleep 30
 	docker-compose exec backend npm run seed:100k:docker

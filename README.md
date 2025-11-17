@@ -13,118 +13,109 @@ Built with clean architecture principles using Repository pattern, Domain servic
 - **Full-Stack**: React admin panel with TypeScript and modern UI components
 - **Production Ready**: Comprehensive error handling, logging, and monitoring
 
-## Installation
+## Prerequisites
 
-### 1. Install dependencies:
+### 📋 Make Installation (Required)
 
+The project uses a Makefile for simplified development commands. Install `make` on your system:
+
+#### macOS
 ```bash
-$ npm install
-````
+# Using Homebrew
+brew install make
 
-### 2. Environment Configuration
-
-#### Backend Environment Setup
-Copy the environment template and configure your settings:
-
-```bash
-cp .env.example .env
+# Using Xcode Command Line Tools
+xcode-select --install
 ```
 
-Edit `.env` with your configuration:
+#### Ubuntu/Debian
 ```bash
-# Database Configuration
-MONGO_URL=mongodb://localhost:27017/records
-
-# Cache Configuration  
-REDIS_HOST=localhost
-REDIS_PORT=6379
-
-# Server Configuration
-PORT=3000
-NODE_ENV=development
-
-# External APIs
-MUSICBRAINZ_BASE_URL=https://musicbrainz.org/ws/2
+sudo apt update
+sudo apt install make
 ```
 
-#### Frontend Environment Setup
+#### Windows
 ```bash
-cd frontend/admin-panel
-cp .env.example .env
+# Using Chocolatey
+choco install make
+
+# Using Windows Subsystem for Linux (WSL) - Recommended
+wsl --install
+# Then install make inside WSL using Ubuntu commands above
 ```
 
-Edit `frontend/admin-panel/.env`:
+#### Arch Linux
 ```bash
-# Backend API Configuration
-VITE_API_URL=http://localhost:3000
+sudo pacman -S make
 ```
 
-> **Note**: The application will work with default values if no `.env` file is provided, but creating one allows for easy customization.
-
-### Quick Start with Docker
-
-#### Start Everything (MongoDB, Redis, Backend, Frontend)
+Verify installation:
 ```bash
+make --version
+```
+
+## 🚀 Quick Start with Make
+
+### 1. Install Dependencies
+```bash
+# Install all dependencies for backend and frontend
+make install
+```
+
+### 2. Start Development Environment
+```bash
+# Start infrastructure (MongoDB + Redis + Backend + Frontend)
 make docker-up
+
+# Seed database with 100k records for testing
+make seed
 ```
 
-This starts all services:
-- MongoDB at `localhost:27017`
-- Redis at `localhost:6379`
-- Backend API at `http://localhost:3000`
-- Swagger Documentation at `http://localhost:3000/swagger`
-- Frontend at `http://localhost:5173`
+**Services will be available at:**
+- Backend API: http://localhost:3000
+- Swagger Documentation: http://localhost:3000/swagger
+- Frontend Admin Panel: http://localhost:5173
 
-#### Stop All Services
+### 3. Running Tests
 ```bash
-make docker-down
+# Run all tests with coverage
+make coverage
+
+# Run unit tests only
+make test
+
+# Run E2E tests (with automatic infrastructure setup)
+make e2e
 ```
 
-### MongoDB Data Setup
+### 4. Available Make Commands
 
-#### Option 1: Seed with Sample Data (data.json)
-The data.json file contains example records to seed your database. The setup script will import the records from this file into MongoDB.
+Use `make help` to see all available commands.
 
+#### Development
 ```bash
-npm run setup:db
+make install        # Install dependencies for backend and frontend
+make help          # Show all available commands
 ```
-This will prompt the user to cleanup (Y/N) existing collection before importing data.json
 
-#### Option 2: Seed with 100k Generated Records (Performance Testing)
-For performance testing and development, you can populate the database with 100,000 generated records:
-
+#### Database
 ```bash
-npm run seed:100k
-# or
-npm run seed:100k
+make seed          # Start Docker services and seed database with 100k records
 ```
-This will generate 100k unique records with proper database indexes for optimal performance.
 
+#### Infrastructure
+```bash
+make docker-up     # Start all services with Docker (includes hot reload)
+make docker-down   # Stop all Docker services
+```
 
-#### data.json Example
-Here’s an example of the data.json file that contains records:
+#### Testing
+```bash
+make test          # Run unit tests
+make coverage      # Run all tests with coverage
+make e2e           # Run E2E tests with isolated containers
 ```
-[
-    {
-        "artist": "Foo Fighters",
-        "album": "Foo Fighers",
-        "price": 8,
-        "qty": 10,
-        "format": "CD",
-        "category": "Rock",
-        "mbid": "d6591261-daaa-4bb2-81b6-544e499da727"
-  },
-  {
-        "artist": "The Cure",
-        "album": "Disintegration",
-        "price": 23,
-        "qty": 1,
-        "format": "Vinyl",
-        "category": "Alternative",
-        "mbid": "11af85e2-c272-4c59-a902-47f75141dc97"
-  },
-]
-```
+
 
 ## API Documentation
 
@@ -158,214 +149,160 @@ Features available in Swagger:
 #### Health Check
 - `GET /health` - Application health status
 
-## Quick Start
+## Frontend Screenshots
 
-### 🚀 One-Command Setup
+The React admin panel provides a modern interface for managing records. Here are screenshots of the key features:
+
+### Records Grid View
+![Records Grid View](docs/media/1.png)
+
+### Records List View
+![Records List View](docs/media/2.png)
+
+### Additional Features
+![Frontend Screenshot 3](docs/media/3.png)
+
+### Interface Overview
+![Frontend Screenshot 4](docs/media/4.png)
+
+**Access the frontend at: <http://localhost:5173>** (after running `make docker-up`)
+
+## Manual Installation (Alternative to Make Commands)
+
+### 1. Install Dependencies
+
 ```bash
-# Complete setup (dependencies + environment + infrastructure)
-make setup
-
-# Then seed database and start backend
-npm run seed:100k
-npm run start:dev
+npm install
 ```
 
-### Manual Setup
+### 2. Environment Configuration
+
+#### Backend Environment Setup
+
 ```bash
-# 1. Install dependencies and set up environment
-make install
-make setup-env
-
-# 2. Start infrastructure (MongoDB + Redis)
-make docker-up
-
-# 3. Seed database with 100k records
-npm run seed:100k
-
-# 4. Run backend in development mode
-npm run start:dev
-
-# API available at http://localhost:3000
-# Swagger docs at http://localhost:3000/swagger
-```
-
-### Frontend
-```bash
-# 1. Navigate to frontend directory
-cd frontend/admin-panel
-
-# 2. Set up environment
 cp .env.example .env
+```
 
-# 3. Install dependencies and start
+Edit `.env` with your configuration:
+
+```bash
+# Database Configuration
+MONGO_URL=mongodb://localhost:27017/records
+
+# Cache Configuration  
+REDIS_HOST=localhost
+REDIS_PORT=6379
+
+# Server Configuration
+PORT=3000
+NODE_ENV=development
+
+# External APIs
+MUSICBRAINZ_BASE_URL=https://musicbrainz.org/ws/2
+```
+
+#### Frontend Environment Setup
+
+```bash
+cd frontend/admin-panel
+cp .env.example .env
+```
+
+Edit `frontend/admin-panel/.env`:
+
+```bash
+# Backend API Configuration
+VITE_API_URL=http://localhost:3000
+```
+
+### 3. Start Development Environment
+
+#### Start Infrastructure (MongoDB + Redis)
+
+```bash
+docker-compose -f docker-compose-mongo.yml up -d
+```
+
+#### Start Backend
+
+```bash
+npm run start:dev
+```
+
+#### Start Frontend
+
+```bash
+cd frontend/admin-panel
 npm install
 npm run dev
-
-# Frontend available at http://localhost:5173
 ```
 
-### Full Stack Setup Options
+### 4. Database Setup
 
-#### Option 1: Local Development (Recommended)
+#### Option 1: Sample Data
+
 ```bash
-# Start infrastructure only (MongoDB + Redis)
-make docker-up
-
-# Start backend in development mode
-npm run start:dev
-
-# Start frontend in development mode  
-cd frontend/admin-panel && npm run dev
-
-# Backend API: http://localhost:3000
-# Swagger Docs: http://localhost:3000/swagger
-# Frontend Admin: http://localhost:5173
+npm run setup:db
 ```
 
-#### Option 2: Full Docker Stack
+#### Option 2: Performance Testing Data
+
 ```bash
-# Build and start everything with Docker (Backend + Frontend + MongoDB + Redis)
-docker-compose build
-make docker-up
-
-# OR combine both:
-docker-compose build docker-up
-
-# Stop everything
-make docker-down
-
-# View logs
-docker-compose logs -f
+npm run seed:100k
 ```
 
-#### Option 3: Hybrid (Infrastructure Docker + Local Dev)
-```bash
-# Start infrastructure (MongoDB + Redis) with Docker
-make docker-up
-
-# Start backend and frontend locally for development
-npm run start:dev
-
-# Stop everything
-make docker-down
-```
-
-## Development
-
-### Running the Backend
-```bash
-# Development mode (hot reload)
-npm run start:dev
-
-# Production mode
-npm run build
-npm run start:prod
-```
-
-### Running Tests
+### 5. Running Tests
 
 #### Unit Tests
-```bash
-# Run unit tests
-npm run test
 
-# Run with coverage
+```bash
+npm run test
 npm run test:cov
 ```
 
 #### E2E Tests
 
 ```bash
-# Option 1: Run E2E tests with automatic infrastructure (recommended)
-make e2e
-
-# Option 2: Manual infrastructure + E2E tests
-make docker-up
+docker-compose -f docker-compose-mongo.yml up -d
 npm run test:e2e
-make docker-down
-
-# Option 3: Isolated tests with Testcontainers (experimental)
-make e2e
-
-# Option 4: Traditional approach (requires infrastructure running)
-npm run test:e2e
+docker-compose -f docker-compose-mongo.yml down
 ```
 
-**E2E Test Approaches:**
-- `make e2e`: Uses Testcontainers for complete isolation (recommended)
-- `npm run test:e2e`: Traditional approach (requires running infrastructure)
+### 6. Code Quality
 
-#### Test Coverage
 ```bash
-# Run all tests with coverage report
-npm run test:cov
-
-# Open coverage report in browser
-open coverage/lcov-report/index.html
-```
-
-### Code Quality
-```bash
-# Run linting
 npm run lint
-
-# Auto-fix linting issues
 npm run lint:fix
 ```
 
-## Docker Deployment Options
+### 7. Docker Deployment (Full Stack)
 
-### 🐳 Infrastructure Only (Recommended for Development)
-Use Docker for MongoDB and Redis while running backend/frontend locally for faster development:
-
-```bash
-# Start infrastructure services
-make docker-up
-
-# Run backend locally  
-npm run start:dev
-
-# Run frontend locally
-cd frontend/admin-panel && npm run dev
-```
-
-### 🚀 Full Docker Stack (Production-like)
-Run everything in Docker containers:
+#### Start Everything with Docker
 
 ```bash
-# Build all images
 docker-compose build
-
-# Start all services
-make docker-up
-
-# Access applications:
-# Backend API: http://localhost:3000
-# Swagger Docs: http://localhost:3000/swagger
-# Frontend Admin: http://localhost:5173 (dev) or http://localhost:80 (prod)
-# MongoDB: localhost:27017
-# Redis: localhost:6379
+docker-compose up -d
 ```
 
-### 🔧 Docker Management Commands
+#### Docker Environment Files
+
+**Backend (.env for Docker):**
+
 ```bash
-# View all logs
-docker-compose logs -f
-
-# Restart services
-make docker-restart
-
-# Stop all services
-make docker-down
-
-# View infrastructure logs only
-make infra-logs
-
-# Check service status
-docker-compose ps
+NODE_ENV=production
+MONGO_URL=mongodb://mongodb:27017/records
+REDIS_HOST=redis
+REDIS_PORT=6379
+PORT=3000
 ```
 
-### 📦 Docker Services Overview
+**Frontend (frontend/admin-panel/.env for Docker):**
+
+```bash
+VITE_API_URL=http://localhost:3000
+```
+
+#### Docker Services
 
 | Service | Port | Description |
 |---------|------|-------------|
@@ -374,28 +311,20 @@ docker-compose ps
 | Backend | 3000 | NestJS API server |
 | Frontend | 5173/80 | React admin panel |
 
-### Environment Variables for Docker
+#### Docker Management
 
-#### Docker Environment Files
-For Docker deployments, create environment files:
-
-**Backend Docker Environment:**
 ```bash
-# .env (for Docker)
-NODE_ENV=production
-MONGO_URL=mongodb://mongodb:27017/records
-REDIS_HOST=redis
-REDIS_PORT=6379
-PORT=3000
+# View logs
+docker-compose logs -f
+
+# Stop services
+docker-compose down
+
+# Check status
+docker-compose ps
 ```
 
-**Frontend Docker Environment:**
-```bash
-# frontend/admin-panel/.env (for Docker)
-VITE_API_URL=http://localhost:3000
-```
-
-#### Environment Variable Reference
+### Environment Variable Reference
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -405,6 +334,33 @@ VITE_API_URL=http://localhost:3000
 | `PORT` | `3000` | Backend server port |
 | `NODE_ENV` | `development` | Application environment |
 | `VITE_API_URL` | `http://localhost:3000` | Frontend API endpoint |
+
+### Sample Data Format (data.json)
+
+The data.json file contains example records to seed your database:
+
+```json
+[
+  {
+    "artist": "Foo Fighters",
+    "album": "Foo Fighters",
+    "price": 8,
+    "qty": 10,
+    "format": "CD",
+    "category": "Rock",
+    "mbid": "d6591261-daaa-4bb2-81b6-544e499da727"
+  },
+  {
+    "artist": "The Cure",
+    "album": "Disintegration",
+    "price": 23,
+    "qty": 1,
+    "format": "Vinyl",
+    "category": "Alternative",
+    "mbid": "11af85e2-c272-4c59-a902-47f75141dc97"
+  }
+]
+```
 
 ## Project Structure
 

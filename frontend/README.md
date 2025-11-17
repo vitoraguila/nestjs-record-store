@@ -4,6 +4,13 @@ React + TypeScript admin panel for the Record Store API.
 
 ## Quick Start
 
+### Option 1: Docker (Recommended)
+```bash
+# From project root directory
+make docker-up
+```
+
+### Option 2: Local Development
 ```bash
 # Install dependencies
 npm install
@@ -35,7 +42,23 @@ npm run type-check   # Run TypeScript checks
 - **Responsive Design**: Works on desktop and mobile
 - **TypeScript**: Full type safety
 
+## Screenshots
+
+The admin panel provides a modern interface for managing records:
+
+### Records Grid View
+![Records Grid View](../docs/media/1.png)
+
+### Records List View
+![Records List View](../docs/media/2.png)
+
+### Additional Features
+![Frontend Screenshot 3](../docs/media/3.png)
+
+### Interface Overview
+![Frontend Screenshot 4](../docs/media/4.png)
+
 ## Requirements
 
-- Node.js 18+
+- Node.js 20.19+ or 22.12+ (for Vite compatibility)
 - Backend API running on http://localhost:3000
