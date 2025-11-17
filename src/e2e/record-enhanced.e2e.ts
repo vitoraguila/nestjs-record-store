@@ -4,6 +4,7 @@ import * as request from 'supertest';
 import { AppModule } from '../app.module';
 import { RecordFormat, RecordCategory } from '../api/schemas/record.enum';
 import { Model } from 'mongoose';
+import { MusicBrainzService } from '../shared/services/musicbrainz.service';
 
 interface RecordDocument {
   _id: string;
@@ -19,6 +20,7 @@ describe('RecordController Enhanced (e2e)', () => {
   let app: INestApplication;
   let recordModel: Model<RecordDocument>;
   let testRecordIds: string[] = [];
+  let musicBrainzService: MusicBrainzService;
 
   const createUniqueRecord = (overrides = {}) => {
     const uniqueId = Date.now() + Math.floor(Math.random() * 1000);
@@ -56,6 +58,20 @@ describe('RecordController Enhanced (e2e)', () => {
     app.useGlobalFilters(new GlobalExceptionFilter());
 
     recordModel = app.get('RecordModel');
+    musicBrainzService = app.get(MusicBrainzService);
+
+    // Mock MusicBrainz service for E2E tests
+    jest.spyOn(musicBrainzService, 'getTracklist').mockImplementation(async (mbid: string) => {
+      // Return a mock tracklist based on the MBID
+      if (mbid === 'b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d') {
+        return ['Airbag', 'Paranoid Android', 'Subterranean Homesick Alien', 'Exit Music (For a Film)'];
+      }
+      if (mbid === 'f27ec8db-af05-4f36-916e-3d57f91ecf5e') {
+        return ['Planet Telex', 'The Bends', 'High and Dry', 'Fake Plastic Trees'];
+      }
+      return [];
+    });
+
     await app.init();
   });
 
@@ -100,7 +116,7 @@ describe('RecordController Enhanced (e2e)', () => {
       expect(response.body).toHaveProperty('updatedAt');
     });
 
-    it.skip('should create a record with MBID and fetch tracklist', async () => {
+    it('should create a record with MBID', async () => {
       const uniqueId = Date.now() + 1;
       const createRecordDto = {
         artist: `Radiohead ${uniqueId}`,
@@ -117,8 +133,10 @@ describe('RecordController Enhanced (e2e)', () => {
       testRecordIds.push(response.body._id);
 
       expect(response.body.mbid).toBe(createRecordDto.mbid);
-      // Note: Tracklist might be empty in test env if MusicBrainz API is not available
-    }, 10000);
+      expect(response.body).toHaveProperty('tracklist');
+      expect(Array.isArray(response.body.tracklist)).toBe(true);
+      expect(response.body.tracklist).toEqual(['Airbag', 'Paranoid Android', 'Subterranean Homesick Alien', 'Exit Music (For a Film)']);
+    });
 
     it('should validate required fields', async () => {
       const incompleteRecord = {
@@ -323,7 +341,7 @@ describe('RecordController Enhanced (e2e)', () => {
       expect(response.body.updatedAt).toBeDefined();
     });
 
-    it.skip('should update record with MBID and potentially fetch new tracklist', async () => {
+    it('should update record with MBID', async () => {
       const updateData = {
         mbid: 'f27ec8db-af05-4f36-916e-3d57f91ecf5e',
       };
@@ -331,7 +349,10 @@ describe('RecordController Enhanced (e2e)', () => {
       const response = await request(app.getHttpServer()).put(`/records/${testRecordId}`).send(updateData).expect(200);
 
       expect(response.body.mbid).toBe(updateData.mbid);
-    }, 10000);
+      expect(response.body).toHaveProperty('tracklist');
+      expect(Array.isArray(response.body.tracklist)).toBe(true);
+      expect(response.body.tracklist).toEqual(['Planet Telex', 'The Bends', 'High and Dry', 'Fake Plastic Trees']);
+    });
 
     it('should validate update data', async () => {
       const invalidUpdate = {

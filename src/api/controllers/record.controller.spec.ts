@@ -6,7 +6,6 @@ import { RecordCategory, RecordFormat } from '../schemas/record.enum';
 
 describe('RecordController', () => {
   let recordController: RecordController;
-  let recordService: RecordServiceV2;
 
   const mockRecordService = {
     create: jest.fn(),
@@ -26,7 +25,6 @@ describe('RecordController', () => {
     }).compile();
 
     recordController = module.get<RecordController>(RecordController);
-    recordService = module.get<RecordServiceV2>(RecordServiceV2);
   });
 
   it('should create a new record', async () => {

@@ -39,11 +39,10 @@ export class RedisCacheAdapter implements CacheAdapter {
       const store = (this.cacheManager as { store?: { reset(): Promise<void> } }).store;
       if (store && store.reset) {
         await store.reset();
-      } else {
-        console.warn('Cache store does not support reset operation');
       }
+      // Silent fallback when store doesn't support reset
     } catch (error) {
-      console.warn('Cache reset failed:', error.message);
+      // Silent fallback on error
     }
   }
 
@@ -60,11 +59,11 @@ export class RedisCacheAdapter implements CacheAdapter {
           await this.del(key);
         }
       } else {
-        console.warn('Cache pattern invalidation: using reset fallback strategy');
+        // Fallback to clear all when pattern matching isn't supported
         await this.clear();
       }
     } catch (error) {
-      console.warn(`Failed to invalidate pattern ${pattern}:`, error.message);
+      // Fallback to clear all on error
       await this.clear();
     }
   }
